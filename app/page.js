@@ -15,12 +15,22 @@ const services = [
 
 const projects = [
   {
+    name: "Veloce",
+    category: "Internal / Live implementation",
+    image: "/assets/veloce-homepage.png",
+    alt: "Veloce website homepage shown as a live implementation",
+    summary: "A multi-page digital studio site with pricing, service routes and an interactive project estimator.",
+    className: "project-featured",
+    status: "LIVE",
+  },
+  {
     name: "Fieldwork",
     category: "Independent food",
     image: "/assets/fieldwork.svg",
     alt: "Fieldwork concept website: an earthy landscape and editorial grower brand",
     summary: "A grounded identity and shop direction for a small-batch grower.",
-    className: "project-featured",
+    className: "",
+    status: "CONCEPT",
   },
   {
     name: "Stillroom",
@@ -29,6 +39,7 @@ const projects = [
     alt: "Stillroom concept website with a warm furniture and homeware scene",
     summary: "A quieter digital home for a considered furniture collection.",
     className: "",
+    status: "CONCEPT",
   },
   {
     name: "Common Ground",
@@ -37,6 +48,7 @@ const projects = [
     alt: "Common Ground coffee concept with a segmented lime, cream and ochre mark",
     summary: "A visual identity and digital direction for a neighbourhood coffee idea.",
     className: "",
+    status: "CONCEPT",
   },
 ];
 
@@ -59,30 +71,14 @@ export default function Home() {
                 <span>Digital products</span><span>Business systems</span><span>Practical automation</span>
               </div>
             </div>
-            <div className="hero-board" aria-label="Illustrative website and business workflow interface">
+            <div className="hero-board" aria-label="Actual Veloce website implementation preview">
               <div className="hero-board-label"><span>PRODUCT PREVIEW</span><span>01 / 03</span></div>
-              <div className="browser-preview">
-                <div className="browser-bar"><i /><i /><i /><span>yourbusiness.ae</span></div>
-                <div className="browser-content">
-                  <div className="preview-nav"><b>YOUR BUSINESS</b><span>Services&nbsp;&nbsp; About&nbsp;&nbsp; Contact</span></div>
-                  <small>WEBSITE / ENQUIRY EXPERIENCE</small>
-                  <h3>Make the<br />next step clear.</h3>
-                  <p>A considered digital experience, built around your customers.</p>
-                  <span className="preview-button">Explore services&nbsp; ↗</span>
-                  <div className="preview-footer"><span>Strategy</span><span>Design</span><span>Development</span></div>
-                </div>
+              <div className="hero-project-frame">
+                <div className="hero-project-bar"><i /><i /><i /><span>veloce-studio / homepage</span></div>
+                <img src="/assets/veloce-homepage.png" alt="Actual Veloce website homepage implementation" width="1440" height="900" />
+                <span className="hero-project-index">INTERNAL PROJECT / LIVE</span>
               </div>
-              <div className="crm-preview">
-                <div className="crm-preview-head"><b>Enquiry workflow</b><span>DEMO</span></div>
-                <div className="crm-preview-body">
-                  <div className="crm-avatar">AM</div>
-                  <div><b>Website enquiry</b><span>Service request · Just now</span></div>
-                  <i>NEW</i>
-                </div>
-                <div className="crm-preview-progress"><span /><span /><span /><span /></div>
-                <small>Captured&nbsp; → &nbsp;Organised&nbsp; → &nbsp;Follow-up</small>
-              </div>
-              <div className="hero-board-note"><span className="status-dot" /> Built for the way work moves.</div>
+              <div className="hero-board-note"><span className="status-dot" /> Real, responsive implementation.</div>
             </div>
           </div>
         </section>
@@ -132,14 +128,14 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <div><p className="eyebrow">Selected work / Concept studies</p><h2>Ideas made visible.</h2></div>
-              <p className="work-section-intro">These self-initiated studies show our approach to identity and digital experience. Client projects will be added when approved imagery and verified scope are available.</p>
+              <p className="work-section-intro">One live internal implementation and clearly identified self-initiated studies. Client work appears only when verified scope and permission are available.</p>
             </div>
             <div className="project-mosaic">
               {projects.map((project, index) => (
                 <article className={`project-tile ${project.className}`} key={project.name}>
-                  <Link className="project-image-link" href="/work" aria-label={`View ${project.name} concept work`}>
+                  <Link className="project-image-link" href="/work" aria-label={`View ${project.name} ${project.status === "LIVE" ? "live implementation" : "concept work"}`}>
                     <img src={project.image} alt={project.alt} width="1200" height="800" loading="lazy" />
-                    <span className="project-index">0{index + 1} / CONCEPT</span>
+                    <span className="project-index">0{index + 1} / {project.status}</span>
                   </Link>
                   <div className="project-meta"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><p>{project.summary}</p></div>
                 </article>
