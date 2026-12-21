@@ -31,15 +31,16 @@ npm start
 - PDF estimate generation with jsPDF.
 - WhatsApp estimate handoff.
 - Arabic entry route with RTL document attributes.
-- Sitemap and robots output.
+- Sitemap and robots output, using `SITE_URL` when configured.
 - Draft privacy and terms pages.
 
 ## Configuration required
 
-- Replace `replace-with-production-domain.example` with the production domain.
+- Set `SITE_URL` to the verified production domain before launch.
 - Confirm or replace the proposed pricing and bundle inclusions.
 - Configure `NEXT_PUBLIC_WHATSAPP_NUMBER` only after verifying the WhatsApp destination.
-- Configure `FORM_ENDPOINT` for real enquiry submission.
+- The contact form prepares a WhatsApp draft; the visitor must review and send it. The site does not store enquiries.
+- Until `SITE_URL` is set, the sitemap is empty rather than publishing an incorrect placeholder URL.
 - Supply approved, verified client portfolio work and screenshots before presenting client case studies.
 - Review privacy and terms with appropriate legal advice.
 

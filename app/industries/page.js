@@ -1,3 +1,22 @@
-import Header from "../../components/Header";import Footer from "../../components/Footer";
-export const metadata={title:"Industries"};
-export default function Page(){return <div><Header/><main><section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">Industry solutions</p><h1>Digital requirements around the way your sector operates.</h1></div><p className="lead">Typing centres, PRO firms, document-clearing businesses, business-setup offices and general SMEs.</p></div></section><section className="section"><div className="wrap card-grid"><article className="card"><span>01</span><h3>Typing centres</h3><p>Clear services, document requirements and fast enquiry routes.</p></article><article className="card"><span>02</span><h3>PRO & visa firms</h3><p>Lead capture, case status, follow-up and document workflows.</p></article><article className="card"><span>03</span><h3>Document clearing</h3><p>Service information, enquiries, checklist preparation and status tracking.</p></article><article className="card"><span>04</span><h3>Business setup</h3><p>Consultation enquiries, package information and document collection.</p></article><article className="card"><span>05</span><h3>General SMEs</h3><p>Professional websites, internal tools and connected operations.</p></article></div></section></main><Footer/></div>}
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import Link from "next/link";
+
+export const metadata = { title: "Industries" };
+
+const industries = [
+  ["Typing centres", "Service information, document checklists and clear enquiry routes."],
+  ["PRO & visa firms", "Case follow-up, customer records and document workflows."],
+  ["Document clearing", "Service discovery, enquiry capture and status communication."],
+  ["Business setup offices", "Consultation requests, package information and onboarding."],
+  ["General SMEs", "Websites, internal tools and connected business operations."],
+];
+
+export default function Page() {
+  return (
+    <div><Header /><main>
+      <section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">Industry solutions</p><h1>Digital requirements shaped by how your sector operates.</h1></div><p className="lead">Start with the services, customer questions and repeated work that define your day-to-day operations.</p></div></section>
+      <section className="section industries-section"><div className="wrap industries-layout"><div><p className="eyebrow">Areas of focus</p><h2>Understand the service before designing the system.</h2><p className="detail-copy">The examples below are starting points for discovery, not claims of existing client deployments or regulatory expertise.</p><Link className="text-link" href="/contact">Talk through your process <span>↗</span></Link></div><ol className="industry-directory">{industries.map(([name, description], index) => <li key={name}><span>0{index + 1}</span><div><h3>{name}</h3><p>{description}</p></div><b aria-hidden="true">↗</b></li>)}</ol></div></section>
+    </main><Footer /></div>
+  );
+}

@@ -1,6 +1,29 @@
-import Header from "../../components/Header"; import Footer from "../../components/Footer"; import Link from "next/link";
-export const metadata={title:"WhatsApp CRM"};
-export default function Page(){return <div><Header/><main><section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">WhatsApp CRM</p><h1>Organise enquiries and follow-up work.</h1></div><p className="lead">Website lead capture, CRM records, approved notifications and a structured follow-up process for a team.</p></div></section>
-<section className="section"><div className="wrap detail-grid"><div><p className="eyebrow">How it works</p><h2>New Lead → Documents Pending → In Progress → Completed</h2></div><div className="detail-copy"><p>A real CRM implementation depends on the chosen platform, approved WhatsApp Business configuration, provider permissions and message policies. A simple WhatsApp link does not provide CRM functionality.</p><p>Veloce can configure a suitable pipeline, lead records, assignment rules and follow-up tasks only after the provider and account requirements are confirmed.</p></div></div></section>
-<section className="section section-soft"><div className="wrap"><p className="eyebrow">Proposed tiers</p><h2>Service levels can be selected against the requirement.</h2><div className="card-grid"><article className="card"><span>01 / Starter</span><h3>WA Starter</h3><p className="money">AED 799</p><p>Lead capture and a practical starter workflow.</p></article><article className="card"><span>02 / Team</span><h3>WA Team CRM</h3><p className="money">AED 1,499</p><p>Pipeline, assignment and follow-up coordination.</p></article><article className="card"><span>03 / Enterprise</span><h3>WA PRO Enterprise</h3><p className="money">AED 2,499</p><p>Broader workflow and integration scope.</p></article></div></div></section>
-<section className="section"><div className="wrap cta-grid"><div><p className="eyebrow">Check the real requirement</p><h2>Configure the tools and permissions before promising automation.</h2></div><Link className="button" href="/quote">Configure an estimate</Link></div></section></main><Footer/></div>}
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import Link from "next/link";
+
+export const metadata = { title: "WhatsApp CRM" };
+
+const stages = [
+  ["01", "Capture", "Collect an enquiry through an approved website or communication entry point."],
+  ["02", "Assign", "Create a record and route it to the agreed team member."],
+  ["03", "Follow up", "Track the next action without implying that a message was sent automatically."],
+  ["04", "Resolve", "Record the outcome and keep the case history available to the team."],
+];
+
+const tiers = [
+  ["WA Starter", "AED 799", "Lead capture and a practical starter workflow."],
+  ["WA Team CRM", "AED 1,499", "Pipeline, assignment and follow-up coordination."],
+  ["WA PRO Enterprise", "AED 2,499", "Broader workflow and integration scope."],
+];
+
+export default function Page() {
+  return (
+    <div><Header /><main>
+      <section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">WhatsApp CRM</p><h1>Organise enquiries and follow-up work.</h1></div><p className="lead">Website lead capture, CRM records, approved notifications and a structured follow-up process for a team.</p></div></section>
+      <section className="section crm-process-section"><div className="wrap"><div className="section-head"><div><p className="eyebrow">Example operating flow</p><h2>Keep each enquiry moving with clear ownership.</h2></div><p className="process-intro">The exact stages and tools depend on your approved provider and team responsibilities.</p></div><ol className="automation-sequence">{stages.map(([number, title, copy]) => <li key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol><p className="crm-disclaimer">A WhatsApp link alone does not provide CRM functionality. Business API configuration, provider permissions and message policies must be confirmed.</p></div></section>
+      <section className="section section-soft"><div className="wrap solution-layout"><div><p className="eyebrow">Proposed tiers</p><h2>Set the service level around the actual workflow.</h2></div><div className="solution-lines">{tiers.map(([name, price, description], index) => <article className="solution-line" key={name}><span>0{index + 1}</span><div><h3>{name}</h3><p>{description}</p></div><b>{price}</b></article>)}</div></div></section>
+      <section className="section"><div className="wrap cta-grid"><div><p className="eyebrow">Check the real requirement</p><h2>Configure the tools and permissions before promising automation.</h2></div><Link className="button" href="/quote">Configure an estimate</Link></div></section>
+    </main><Footer /></div>
+  );
+}

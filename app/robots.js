@@ -1,1 +1,7 @@
-export default function robots(){return {rules:{userAgent:"*",allow:"/"},sitemap:"https://replace-with-production-domain.example/sitemap.xml"};}
+export default function robots(){
+  const siteUrl=process.env.SITE_URL?.replace(/\/+$/,"");
+  return {
+    rules:{userAgent:"*",allow:"/"},
+    ...(siteUrl?{sitemap:`${siteUrl}/sitemap.xml`}:{})
+  };
+}

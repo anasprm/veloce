@@ -47,7 +47,7 @@ export default function Page() {
               {studies.map((study, index) => (
                 <article className={`project-tile${index === 0 ? " project-featured" : ""}`} key={study.name}>
                   <div className="project-image-link">
-                    <img src={study.image} alt={study.alt} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} />
+                    <img src={study.image} alt={study.alt} width="1200" height="800" loading="lazy" />
                     <span className="project-index">0{index + 1} / CONCEPT</span>
                   </div>
                   <div className="project-meta"><div><p className="eyebrow">{study.category}</p><h2>{study.name}</h2></div><p>{study.description}</p></div>

@@ -1,11 +1,14 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div>
-          <Link className="brand footer-brand" href="/"><img src="/assets/veloce-original.png" alt="VELOCE Digital Services" /></Link>
+          <Link className="brand footer-brand" href="/">
+            <Image src="/assets/veloce-original.png" alt="VELOCE Digital Services" width={768} height={768} sizes="180px" quality={75} />
+          </Link>
           <p>Websites, automation and digital systems for growing businesses.</p>
         </div>
         <div><h3>Services</h3><Link href="/web-design">Web design</Link><Link href="/whatsapp-crm">WhatsApp CRM</Link><Link href="/ai-solutions">AI solutions</Link><Link href="/custom-software">Custom software</Link></div>

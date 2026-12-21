@@ -107,8 +107,8 @@ export default function Home() {
                   <div className="feature-window">
                     <div className="feature-window-bar"><i /><i /><i /><span>business overview</span></div>
                     <div className="feature-window-content">
-                      <div><small>MONDAY / 09:41</small><h3>A clearer view<br />of the work.</h3><p>Bring customer requests, team activity and business processes into focus.</p></div>
-                      <div className="feature-stats"><span><small>OPEN REQUESTS</small><b>08</b><i>Awaiting review</i></span><span><small>THIS WEEK</small><b>14</b><i>New enquiries</i></span></div>
+                      <div><small>ILLUSTRATIVE SCREEN / SAMPLE DATA</small><h3>A clearer view<br />of the work.</h3><p>Bring customer requests, team activity and business processes into focus.</p></div>
+                      <div className="feature-stats"><span><small>OPEN REQUESTS / SAMPLE</small><b>—</b><i>Example status</i></span><span><small>THIS WEEK / SAMPLE</small><b>—</b><i>Example activity</i></span></div>
                     </div>
                     <div className="feature-window-footer"><span>OVERVIEW</span><span>REQUESTS</span><span>REPORTS</span><b>+ New request</b></div>
                   </div>
@@ -138,7 +138,7 @@ export default function Home() {
               {projects.map((project, index) => (
                 <article className={`project-tile ${project.className}`} key={project.name}>
                   <Link className="project-image-link" href="/work" aria-label={`View ${project.name} concept work`}>
-                    <img src={project.image} alt={project.alt} width="1200" height="800" loading={index === 0 ? "eager" : "lazy"} />
+                    <img src={project.image} alt={project.alt} width="1200" height="800" loading="lazy" />
                     <span className="project-index">0{index + 1} / CONCEPT</span>
                   </Link>
                   <div className="project-meta"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><p>{project.summary}</p></div>
