@@ -1,0 +1,48 @@
+# VELOCE Implementation Checklist
+
+- [x] Existing static project audited.
+- [x] Original VELOCE logo asset located and used.
+- [x] Digital-solutions brand direction implemented on the homepage.
+- [x] Five service areas represented.
+- [x] Website package prices and scope included.
+- [x] WhatsApp contact configured with 8089394831.
+- [x] About and Contact routes implemented.
+- [x] Privacy and Terms draft pages included for review.
+- [x] Custom 404 page implemented.
+- [x] Interactive simulated workflow implemented.
+- [x] Original logo rendered in the shared header using the complete source asset.
+- [x] Desktop homepage and About screenshots inspected.
+- [x] Mobile 375px layout inspected with no horizontal overflow.
+- [x] Mobile navigation open/close behavior verified.
+- [x] Package query preselection in the Contact form verified.
+- [x] Simulated workflow start and state update verified.
+- [x] All public routes return HTTP 200.
+- [x] Internal links verified with no broken route targets.
+- [x] Clean corporate homepage direction implemented.
+- [x] AI and CRM visuals replaced with restrained, non-promotional presentations.
+- [x] Homepage package grid verified at desktop and mobile widths.
+- [x] Mobile navigation and horizontal overflow verified.
+- [x] Local form validation and disconnected submission state implemented.
+- [ ] Real form endpoint required for production enquiry delivery.
+- [ ] Real portfolio work and screenshots required for release.
+- [ ] Privacy and Terms require legal review.
+- [ ] Production domain and canonical metadata required.
+- [ ] Real CRM, WhatsApp Business and AI integrations require separate configuration.
+- [x] Next.js App Router implementation initialized.
+- [x] Centralized proposed commercial pricing module implemented.
+- [x] Quote builder selection, totals and PDF generation implemented.
+- [x] Production build passed.
+- [x] Pricing unit tests passed.
+- [x] Homepage, service, commercial and support routes prerendered.
+- [x] Browser route and quote interaction checks completed.
+- [x] Arabic entry route and RTL attributes implemented.
+- [ ] Final Arabic translations require complete review.
+- [ ] Contact submission provider not configured.
+- [ ] PDF download browser event requires final cross-browser verification.
+- [x] Desktop homepage inspected in-browser.
+- [x] Mobile 390px homepage inspected and no horizontal overflow detected.
+- [x] Mobile navigation open state verified.
+- [x] Quote builder live totals verified.
+- [x] Contact form explicit unconfigured-provider state verified.
+- [x] Arabic RTL route verified.
+- [x] Estimate PDF library generated and verified as a 1-page A4 PDF.

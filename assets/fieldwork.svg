@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+  <rect width="1200" height="800" fill="#c6d6c6"/>
+  <path d="M0 584c192-55 319-44 469 6s280 58 429-2 225-43 302-14v226H0z" fill="#17392e"/>
+  <path d="M0 661c184-50 302-47 463 1s297 51 441 0 221-42 296-21v159H0z" fill="#244c3c"/>
+  <circle cx="934" cy="177" r="79" fill="#f3b84e"/>
+  <path d="M0 463c228-73 408-54 570 2s302 70 418 19 170-51 212-36" fill="none" stroke="#f4f0e5" stroke-width="2" opacity=".75"/>
+  <path d="M0 498c228-73 408-54 570 2s302 70 418 19 170-51 212-36" fill="none" stroke="#f4f0e5" stroke-width="2" opacity=".55"/>
+  <path d="M0 533c228-73 408-54 570 2s302 70 418 19 170-51 212-36" fill="none" stroke="#f4f0e5" stroke-width="2" opacity=".4"/>
+  <text x="72" y="100" fill="#17392e" font-family="Arial, sans-serif" font-size="18" letter-spacing="5">FIELDWORK / 01</text>
+  <text x="70" y="295" fill="#17392e" font-family="Georgia, serif" font-size="136" letter-spacing="-8">Made of</text>
+  <text x="70" y="416" fill="#17392e" font-family="Georgia, serif" font-size="136" letter-spacing="-8" font-style="italic">good earth.</text>
+  <text x="77" y="730" fill="#f4f0e5" font-family="Arial, sans-serif" font-size="17" letter-spacing="3">GROW SLOW. LIVE WELL.</text>
+</svg>

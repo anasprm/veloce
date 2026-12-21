@@ -1,0 +1,49 @@
+[
+  {
+    "title": "Fieldwork",
+    "category": "Independent food",
+    "status": "Concept work",
+    "summary": "A grounded identity and shop for a small-batch grower.",
+    "exploration": "Landscape lines and an earthy palette give the growing story room to lead, while a simple shop direction keeps the focus on the produce.",
+    "assets": ["/assets/fieldwork.svg"],
+    "scope": ["Art direction", "Website design", "E-commerce concept"],
+    "technologies": [],
+    "externalUrl": null,
+    "caseStudy": null,
+    "gallery": []
+  },
+  {
+    "title": "Stillroom",
+    "category": "Homeware",
+    "status": "Concept work",
+    "summary": "A quieter way to bring a considered furniture collection online.",
+    "exploration": "A warmer editorial layout gives objects and materials more space than a conventional catalogue-first grid.",
+    "assets": ["/assets/stillroom.svg"],
+    "scope": ["Art direction", "Website design", "Product browsing concept"],
+    "technologies": [],
+    "externalUrl": null,
+    "caseStudy": null,
+    "gallery": []
+  },
+  {
+    "title": "Common Ground",
+    "category": "Food & drink",
+    "status": "Concept work",
+    "summary": "A visual identity and digital home for a neighbourhood coffee idea.",
+    "exploration": "A shared coffee break becomes the visual thread: familiar colour, a generous wordmark and an easy rhythm between story and product.",
+    "assets": ["/assets/common-ground.svg"],
+    "scope": ["Art direction", "Website design", "Brand exploration"],
+    "technologies": [],
+    "externalUrl": null,
+    "caseStudy": {
+      "slug": "/work/common-ground/",
+      "brief": "A self-initiated concept, not a client commission. The prompt was to explore a neighbourhood coffee identity and a first digital impression.",
+      "constraints": "Without a real business brief, audience research or product catalogue, the study stays at art direction and an illustrative homepage concept.",
+      "approach": "Use a simple central graphic and warm, direct language to suggest a shared moment rather than claim a particular product story.",
+      "decisions": ["A dark ink surface gives the bright segmented mark room to read.", "Editorial type keeps the message human and direct.", "The page remains a visual study; no checkout, product claims or measured outcomes are implied."],
+      "implementation": "The preview is original SVG artwork stored locally. It is not a live shop or a production website build.",
+      "deliverables": ["Visual direction", "Original homepage artwork", "Static concept presentation"]
+    },
+    "gallery": []
+  }
+]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+  <rect width="1200" height="800" fill="#e8e1d5"/>
+  <rect x="0" y="0" width="1200" height="69" fill="#f5f3ed"/>
+  <text x="65" y="43" fill="#25261f" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">STILLROOM</text>
+  <text x="1020" y="42" fill="#25261f" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">MENU +</text>
+  <rect x="0" y="69" width="1200" height="731" fill="#d2c4ad"/>
+  <path d="M710 69h490v731H710z" fill="#c5b194"/>
+  <path d="M841 159h226v333H841z" fill="#e9e3d8"/>
+  <path d="M855 173h198v305H855z" fill="#aec1b6"/>
+  <path d="M887 478h132" stroke="#76614d" stroke-width="9"/>
+  <path d="M899 478l-28 214m110-214 30 214" stroke="#76614d" stroke-width="9"/>
+  <path d="M233 488h492v42H233z" fill="#493a2d"/>
+  <path d="M252 530h28v180h-28zm424 0h28v180h-28z" fill="#493a2d"/>
+  <path d="M353 392h248v96H353z" fill="#594a3a"/>
+  <path d="M369 349h215v43H369z" fill="#75624b"/>
+  <path d="M426 256c0-45 38-79 84-72 47 7 76 48 69 91-6 39-41 64-77 57-28-5-42-25-47-51-4-18-29-12-29-25z" fill="#768f79"/>
+  <path d="M483 320v71" stroke="#4f694f" stroke-width="8"/>
+  <path d="M343 372c-34-49-33-100 6-147m36 139c-12-51 10-103 61-135" fill="none" stroke="#78917a" stroke-width="12" stroke-linecap="round"/>
+  <text x="77" y="159" fill="#25261f" font-family="Georgia,serif" font-size="17" letter-spacing="3">A HOME FOR OBJECTS</text>
+  <text x="77" y="237" fill="#25261f" font-family="Georgia,serif" font-size="68">Room to</text>
+  <text x="77" y="310" fill="#25261f" font-family="Georgia,serif" font-size="68" font-style="italic">live with.</text>
+  <text x="81" y="755" fill="#f5f3ed" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">OBJECTS WITH A LONGER STORY</text>
+</svg>

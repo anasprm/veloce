@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+  <rect width="1200" height="800" fill="#25231f"/>
+  <circle cx="1003" cy="394" r="245" fill="#d0ed63"/>
+  <path d="M1003 149a245 245 0 0 1 173 72L1003 394z" fill="#a5c63f"/>
+  <path d="M1003 394l173-173a245 245 0 0 1 72 173z" fill="#f3f0e3"/>
+  <path d="M1003 394h245a245 245 0 0 1-72 173z" fill="#dd9c55"/>
+  <path d="M1003 394l173 173a245 245 0 0 1-173 72z" fill="#d0ed63"/>
+  <path d="M1003 394v245a245 245 0 0 1-173-72z" fill="#f3f0e3"/>
+  <path d="M1003 394L830 567a245 245 0 0 1-72-173z" fill="#a5c63f"/>
+  <path d="M1003 394H758a245 245 0 0 1 72-173z" fill="#dd9c55"/>
+  <path d="M1003 394L830 221a245 245 0 0 1 173-72z" fill="#f3f0e3"/>
+  <circle cx="1003" cy="394" r="83" fill="#25231f"/>
+  <text x="68" y="90" fill="#d0ed63" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">COMMON GROUND / COFFEE</text>
+  <text x="66" y="317" fill="#f3f0e3" font-family="Georgia,serif" font-size="125" letter-spacing="-7">A little</text>
+  <text x="66" y="432" fill="#f3f0e3" font-family="Georgia,serif" font-size="125" font-style="italic" letter-spacing="-7">more good.</text>
+  <text x="73" y="501" fill="#c5c0b3" font-family="Arial,sans-serif" font-size="20">Coffee that brings us back to the table.</text>
+  <path d="M72 663h500" stroke="#605c51" stroke-width="2"/>
+  <text x="72" y="711" fill="#f3f0e3" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">GOOD BEANS. BETTER COMPANY.</text>
+</svg>
