@@ -5,7 +5,7 @@
     "status": "Live",
     "summary": "A multi-page digital studio website for Veloce.",
     "exploration": "The implementation combines an editorial visual system with a working service directory, project estimate builder and responsive workflow demonstration.",
-    "assets": ["/assets/veloce-homepage.png"],
+    "assets": ["/assets/veloce-redesign-home.jpg"],
     "scope": ["Art direction", "Next.js implementation", "Responsive product UI"],
     "technologies": ["Next.js", "React", "CSS"],
     "externalUrl": null,

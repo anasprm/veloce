@@ -2,7 +2,10 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 
-export const metadata = { title: "Industries" };
+import { createLocalizedMetadata } from "../../lib/locale-metadata.js";
+import { LocalizedContent } from "../../components/LocalizedContent";
+
+export async function generateMetadata(){return createLocalizedMetadata("Industries");}
 
 const industries = [
   ["Typing centres", "Service information, document checklists and clear enquiry routes."],
@@ -14,9 +17,9 @@ const industries = [
 
 export default function Page() {
   return (
-    <div><Header /><main>
+    <div><Header /><LocalizedContent><main>
       <section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">Industry solutions</p><h1>Digital requirements shaped by how your sector operates.</h1></div><p className="lead">Start with the services, customer questions and repeated work that define your day-to-day operations.</p></div></section>
       <section className="section industries-section"><div className="wrap industries-layout"><div><p className="eyebrow">Areas of focus</p><h2>Understand the service before designing the system.</h2><p className="detail-copy">The examples below are starting points for discovery, not claims of existing client deployments or regulatory expertise.</p><Link className="text-link" href="/contact">Talk through your process <span>↗</span></Link></div><ol className="industry-directory">{industries.map(([name, description], index) => <li key={name}><span>0{index + 1}</span><div><h3>{name}</h3><p>{description}</p></div><b aria-hidden="true">↗</b></li>)}</ol></div></section>
-    </main><Footer /></div>
+    </main></LocalizedContent><Footer /></div>
   );
 }

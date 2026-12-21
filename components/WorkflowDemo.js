@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "./LocaleProvider";
 
 const stages = [
   {
@@ -35,6 +36,7 @@ const stages = [
 
 export default function WorkflowDemo() {
   const [activeStage, setActiveStage] = useState(0);
+  const { t } = useLocale();
   const stage = stages[activeStage];
   const isLastStage = activeStage === stages.length - 1;
 
@@ -46,10 +48,10 @@ export default function WorkflowDemo() {
     <section className="section workflow-section">
       <div className="wrap workflow-layout">
         <div className="workflow-copy">
-          <p className="eyebrow">A small example / Interactive workflow</p>
-          <h2>From enquiry to a clear next step.</h2>
-          <p className="intro-copy">A simple illustration of how a business could organise incoming requests. Choose a step to see what the team might review.</p>
-          <div className="workflow-steps" aria-label="Example workflow steps">
+          <p className="eyebrow">{t("A small example / Interactive workflow")}</p>
+          <h2>{t("From enquiry to a clear next step.")}</h2>
+          <p className="intro-copy">{t("A simple illustration of how a business could organise incoming requests. Choose a step to see what the team might review.")}</p>
+          <div className="workflow-steps"           aria-label={t("Example workflow steps")}>
             {stages.map((item, index) => (
               <button
                 aria-pressed={activeStage === index}
@@ -58,30 +60,30 @@ export default function WorkflowDemo() {
                 onClick={() => setActiveStage(index)}
                 type="button"
               >
-                <span>0{index + 1}</span>{item.label}<i aria-hidden="true">↗</i>
+                <span>0{index + 1}</span>{t(item.label)}<i aria-hidden="true">↗</i>
               </button>
             ))}
           </div>
         </div>
         <div className="workflow-demo-panel">
-          <div className="workflow-panel-head"><span>ENQUIRY FLOW / SAMPLE</span><span className="demo-badge">DEMONSTRATION</span></div>
+          <div className="workflow-panel-head"><span>{t("ENQUIRY FLOW / SAMPLE")}</span><span className="demo-badge">{t("DEMONSTRATION")}</span></div>
           <div className="workflow-panel-body">
             <div className="workflow-incoming">
-              <div className="workflow-incoming-top"><span className="workflow-avatar">E</span><div><b>Example service request</b><small>Received just now · Website</small></div></div>
-              <p>“I need a new website for my consulting practice. Could you share what the process involves?”</p>
-              <span className="workflow-tag">SAMPLE ENQUIRY</span>
+              <div className="workflow-incoming-top"><span className="workflow-avatar">E</span><div><b>{t("Example service request")}</b><small>{t("Received just now · Website")}</small></div></div>
+              <p>“{t("I need a new website for my consulting practice. Could you share what the process involves?")}”</p>
+              <span className="workflow-tag">{t("SAMPLE ENQUIRY")}</span>
             </div>
             <div className="workflow-arrow" aria-hidden="true">↓</div>
             <div className="workflow-active-card" aria-live="polite">
-              <div className="workflow-active-top"><span>{stage.source}</span><b>{stage.status}</b></div>
-              <h3>{stage.label}</h3>
-              <p>{stage.detail}</p>
-              <pre>{stage.content}</pre>
+              <div className="workflow-active-top"><span>{t(stage.source)}</span><b>{t(stage.status)}</b></div>
+              <h3>{t(stage.label)}</h3>
+              <p>{t(stage.detail)}</p>
+              <pre>{t(stage.content)}</pre>
             </div>
           </div>
           <div className="workflow-panel-foot">
-            <span>Example only. No message is sent and no external service is connected.</span>
-            <button type="button" className="workflow-next" onClick={advanceStage}>{isLastStage ? "Restart example" : "Next step"} <span aria-hidden="true">→</span></button>
+            <span>{t("Example only. No message is sent and no external service is connected.")}</span>
+            <button type="button" className="workflow-next" onClick={advanceStage}>{t(isLastStage ? "Restart example" : "Next step")} <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>

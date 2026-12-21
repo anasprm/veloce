@@ -2,7 +2,10 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 
-export const metadata = { title: "Custom Software" };
+import { createLocalizedMetadata } from "../../lib/locale-metadata.js";
+import { LocalizedContent } from "../../components/LocalizedContent";
+
+export async function generateMetadata(){return createLocalizedMetadata("Custom Software");}
 
 const products = [
   ["PRO and Visa Manager", "AED 2,499 setup", "AED 199 / month proposed"],
@@ -13,11 +16,11 @@ const products = [
 
 export default function Page() {
   return (
-    <div><Header /><main>
+    <div><Header /><LocalizedContent><main>
       <section className="page-hero"><div className="wrap page-hero-grid"><div><p className="eyebrow">Custom software</p><h1>Software shaped around your operating process.</h1></div><p className="lead">Internal tools, customer portals, dashboards and multi-branch applications designed for the required roles and data structure.</p></div></section>
-      <section className="section software-section"><div className="wrap software-layout"><div><p className="eyebrow">A working model</p><h2>Make the daily workflow easier to see.</h2><p className="detail-copy">A software project should clarify roles, records and handoffs before implementation begins.</p><Link className="text-link" href="/contact">Discuss a software need <span>↗</span></Link></div><div className="software-preview" aria-label="Illustrative business software interface"><div className="software-preview-bar"><span>WORKSPACE / SAMPLE INTERFACE</span><span>DEMONSTRATION</span></div><div className="software-preview-heading"><small>OPERATIONS / OVERVIEW</small><h3>One place for the work.</h3><p>Example interface structure. No customer data or live product is shown.</p></div><div className="software-preview-row"><span>01</span><b>Customer records</b><small>Roles & access</small></div><div className="software-preview-row"><span>02</span><b>Request tracking</b><small>Statuses & ownership</small></div><div className="software-preview-row"><span>03</span><b>Document workspace</b><small>Files & review</small></div></div></div></section>
+      <section className="section software-section"><div className="wrap software-layout"><div><p className="eyebrow">Start with the workflow</p><h2>Make the daily work easier to see and manage.</h2><p className="detail-copy">Before choosing a platform, map who uses the tool, what information it holds and where a person needs to make a decision.</p><Link className="text-link" href="/contact">Discuss a software need <span>↗</span></Link></div><ol className="software-requirements"><li><span>01</span><div><h3>People and permissions</h3><p>Who needs access, and what should each role be able to do?</p></div></li><li><span>02</span><div><h3>Records and documents</h3><p>What information needs to be created, found or updated?</p></div></li><li><span>03</span><div><h3>Handoffs and decisions</h3><p>Which steps can be supported by software, and where does a person stay in control?</p></div></li></ol></div></section>
       <section className="section section-soft"><div className="wrap software-products"><div><p className="eyebrow">Proposed product concepts</p><h2>Availability and scope require confirmation.</h2><p className="detail-copy">These are proposed commercial concepts, not claims of currently deployed products. Confirm data handling, access controls, provider costs and delivery scope before offering.</p></div><dl>{products.map(([name, setup, recurring]) => <div className="software-product-row" key={name}><dt>{name}</dt><dd><span>{setup}</span><span>{recurring}</span></dd></div>)}</dl></div></section>
       <section className="section"><div className="wrap cta-grid"><div><p className="eyebrow">Custom development</p><h2>Define the roles, workflows and data before choosing a delivery scope.</h2></div><Link className="button" href="/quote">Configure an estimate</Link></div></section>
-    </main><Footer /></div>
+    </main></LocalizedContent><Footer /></div>
   );
 }

@@ -1,187 +1,173 @@
+import Image from "next/image";
+import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import WorkflowDemo from "../components/WorkflowDemo";
+import { LocalizedContent } from "../components/LocalizedContent";
+import projects from "../assets/projects.json";
 import { websitePackages } from "../lib/pricing";
-import Link from "next/link";
 
 const services = [
-  ["01", "Websites & digital experiences", "Clear, responsive websites that make it easier for the right customers to understand what you do.", "/web-design"],
-  ["02", "Business software", "Custom portals, dashboards and internal tools shaped around real operating needs.", "/custom-software"],
-  ["03", "AI assistants & document systems", "Useful AI features for customer questions and document-heavy work, with human review where it matters.", "/ai-solutions"],
-  ["04", "WhatsApp CRM", "Organise incoming enquiries and follow-up around the communication channels your customers already use.", "/whatsapp-crm"],
-  ["05", "Workflow automation", "Connect repetitive business steps and reduce manual handoffs between tools.", "/automation"],
-  ["06", "Brand & digital growth", "Brand foundations, search visibility and digital campaigns with clear scope and costs.", "/digital-growth"],
+  ["01", "Websites & digital experiences", "Clear, responsive websites built around the customer journey.", "/web-design"],
+  ["02", "Custom software", "Portals and internal tools shaped around real operating workflows.", "/custom-software"],
+  ["03", "WhatsApp CRM", "Structured enquiry capture and follow-up for a real team.", "/whatsapp-crm"],
+  ["04", "Workflow automation", "Connected steps across approved tools and systems.", "/automation"],
 ];
 
-const projects = [
-  {
-    name: "Veloce",
-    category: "Internal / Live implementation",
-    image: "/assets/veloce-homepage.png",
-    alt: "Veloce website homepage shown as a live implementation",
-    summary: "A multi-page digital studio site with pricing, service routes and an interactive project estimator.",
-    className: "project-featured",
-    status: "LIVE",
-  },
-  {
-    name: "Fieldwork",
-    category: "Independent food",
-    image: "/assets/fieldwork.svg",
-    alt: "Fieldwork concept website: an earthy landscape and editorial grower brand",
-    summary: "A grounded identity and shop direction for a small-batch grower.",
-    className: "",
-    status: "CONCEPT",
-  },
-  {
-    name: "Stillroom",
-    category: "Homeware",
-    image: "/assets/stillroom.svg",
-    alt: "Stillroom concept website with a warm furniture and homeware scene",
-    summary: "A quieter digital home for a considered furniture collection.",
-    className: "",
-    status: "CONCEPT",
-  },
-  {
-    name: "Common Ground",
-    category: "Food & drink",
-    image: "/assets/common-ground.svg",
-    alt: "Common Ground coffee concept with a segmented lime, cream and ochre mark",
-    summary: "A visual identity and digital direction for a neighbourhood coffee idea.",
-    className: "",
-    status: "CONCEPT",
-  },
+const processSteps = [
+  ["01", "Discover", "Understand the business, audience and current friction."],
+  ["02", "Define", "Confirm scope, responsibilities, price and timeline."],
+  ["03", "Build", "Implement in reviewable stages with visible decisions."],
+  ["04", "Handover", "Test, explain and transfer the agreed work."],
 ];
+
+const liveProject = projects.find((project) => project.status === "Live");
+const conceptProjects = projects.filter((project) => project.status !== "Live");
 
 export default function Home() {
   return (
-    <div className="page home-page">
-      <Header />
-      <main>
-        <section className="hero hero-editorial">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">VELOCE / DIGITAL SYSTEMS FOR BUSINESS</p>
-              <h1>Build better.<br /><em>Work smarter.</em><br />Move faster.</h1>
-              <p className="lead">Websites, business software and automation—designed around the way your business actually works.</p>
-              <div className="hero-actions">
-                <Link className="button" href="/contact">Talk through a project <span>↗</span></Link>
-                <Link className="text-link" href="/work">See selected work <span>↗</span></Link>
-              </div>
-              <div className="hero-proof" aria-label="Veloce capabilities">
-                <span>Digital products</span><span>Business systems</span><span>Practical automation</span>
-              </div>
-            </div>
-            <div className="hero-board" aria-label="Actual Veloce website implementation preview">
-              <div className="hero-board-label"><span>PRODUCT PREVIEW</span><span>01 / 03</span></div>
-              <div className="hero-project-frame">
-                <div className="hero-project-bar"><i /><i /><i /><span>veloce-studio / homepage</span></div>
-                <img src="/assets/veloce-homepage.png" alt="Actual Veloce website homepage implementation" width="1440" height="900" />
-                <span className="hero-project-index">INTERNAL PROJECT / LIVE</span>
-              </div>
-              <div className="hero-board-note"><span className="status-dot" /> Real, responsive implementation.</div>
-            </div>
-          </div>
-        </section>
-
-        <section className="capability-strip" aria-label="Veloce capabilities">
-          <div className="wrap capability-strip-inner">
-            <span className="capability-intro">WHAT WE BUILD</span>
-            <span>Websites</span><span>Business software</span><span>AI systems</span><span>WhatsApp CRM</span><span>Automation</span>
-          </div>
-        </section>
-
-        <section className="section services-section">
-          <div className="wrap">
-            <div className="section-grid services-intro">
-              <p className="eyebrow">Capabilities / Designed to work together</p>
-              <div><h2>One connected team for your digital work.</h2><p className="intro-copy">Start with the problem—not a predetermined package. We help shape the right mix of design, software and process improvement.</p></div>
-            </div>
-            <div className="services-editorial">
-              <div className="services-feature">
-                <div className="services-feature-top"><span>FROM FIRST IMPRESSION TO DAILY OPERATIONS</span><span>01 — 06</span></div>
-                <div className="services-feature-visual">
-                  <div className="feature-window">
-                    <div className="feature-window-bar"><i /><i /><i /><span>business overview</span></div>
-                    <div className="feature-window-content">
-                      <div><small>ILLUSTRATIVE SCREEN / SAMPLE DATA</small><h3>A clearer view<br />of the work.</h3><p>Bring customer requests, team activity and business processes into focus.</p></div>
-                      <div className="feature-stats"><span><small>OPEN REQUESTS / SAMPLE</small><b>—</b><i>Example status</i></span><span><small>THIS WEEK / SAMPLE</small><b>—</b><i>Example activity</i></span></div>
-                    </div>
-                    <div className="feature-window-footer"><span>OVERVIEW</span><span>REQUESTS</span><span>REPORTS</span><b>+ New request</b></div>
-                  </div>
+    <LocalizedContent>
+      <div className="page home-page">
+        <Header />
+        <main>
+          <section className="hero hero-editorial">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="eyebrow">Veloce / Digital agency / Dubai</p>
+                <h1>Digital systems,<em>made clear.</em></h1>
+                <p className="lead">
+                  Veloce designs and builds websites, software and practical automations for businesses that need the next step to be obvious.
+                </p>
+                <div className="hero-actions">
+                  <Link className="button" href="/contact">Start a project <span aria-hidden="true">↗</span></Link>
+                  <Link className="text-link" href="/work">Explore the work <span aria-hidden="true">↗</span></Link>
                 </div>
-                <p>A coherent digital presence is more than a page. It connects the customer journey to the systems behind it.</p>
+                <p className="hero-proof-line"><span className="status-dot" aria-hidden="true" />Clear scope · Responsive delivery · Honest handover</p>
               </div>
-              <div className="services-list">
+              <div className="hero-proof">
+                <div className="hero-proof-stage">
+                  <Image src={liveProject.assets[0]} alt={liveProject.summary} width={1024} height={768} sizes="(max-width: 760px) 100vw, 48vw" priority />
+                  <span className="hero-proof-label">LIVE INTERNAL BUILD / 01</span>
+                </div>
+                <div className="hero-proof-caption">
+                  <span>Veloce / Agency website</span>
+                  <Link href="/work/veloce">View project details <span aria-hidden="true">↗</span></Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="capability-strip" aria-label="Veloce capabilities">
+            <div className="wrap capability-strip-inner">
+              <span className="capability-intro">WHAT WE BUILD</span>
+              <span>Websites</span><span>Software</span><span>CRM</span><span>Automation</span>
+              <Link href="/services">All services <span aria-hidden="true">↗</span></Link>
+            </div>
+          </section>
+
+          <section className="section home-work-section">
+            <div className="wrap">
+              <div className="section-head home-work-heading">
+                <div>
+                  <p className="eyebrow">Selected work / Proof over promises</p>
+                  <h2>See the work before you read the pitch.</h2>
+                </div>
+                <p className="section-intro">A live internal implementation and three clearly labelled concept studies. No client outcomes or testimonials are invented.</p>
+              </div>
+
+              <article className="home-featured-project">
+                <Link className="home-featured-image" href="/work/veloce">
+                  <Image src={liveProject.assets[0]} alt={liveProject.summary} width={1024} height={768} sizes="(max-width: 760px) 100vw, 72vw" />
+                  <span className="project-index">01 / LIVE INTERNAL PROJECT</span>
+                </Link>
+                <div className="home-featured-copy">
+                  <p className="eyebrow">{liveProject.category}</p>
+                  <h3>{liveProject.title}</h3>
+                  <p>{liveProject.summary}</p>
+                  <ul className="scope-list">{liveProject.scope.map((item) => <li key={item}>{item}</li>)}</ul>
+                  <Link className="text-link" href="/work/veloce">Open project <span aria-hidden="true">↗</span></Link>
+                </div>
+              </article>
+
+              <div className="concept-grid">
+                {conceptProjects.map((project, index) => (
+                  <article className="concept-card" key={project.title}>
+                    <Link className="concept-image" href="/work">
+                      <Image src={project.assets[0]} alt={project.summary} width={1200} height={800} sizes="(max-width: 680px) 100vw, 33vw" loading="lazy" />
+                      <span className="project-index">0{index + 2} / <span>CONCEPT STUDY</span></span>
+                    </Link>
+                    <div className="concept-card-meta">
+                      <div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3></div>
+                      <p>{project.summary}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <Link className="text-link all-work-link" href="/work">Browse the full portfolio <span aria-hidden="true">↗</span></Link>
+            </div>
+          </section>
+
+          <section className="section home-services-section">
+            <div className="wrap home-services-layout">
+              <div className="home-services-intro">
+                <p className="eyebrow">Services / Built around the need</p>
+                <h2>Start with the problem, not a predefined package.</h2>
+                <p>Veloce connects customer-facing design with the operational systems behind it. Use the service that solves today’s problem; add complexity only when it earns its place.</p>
+                <Link className="text-link" href="/services">Explore services <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="home-service-list">
                 {services.map(([number, title, copy, href]) => (
-                  <Link className="service-row" href={href} key={number}>
-                    <span className="service-number">{number}</span>
-                    <span className="service-row-copy"><b>{title}</b><small>{copy}</small></span>
-                    <span className="service-arrow" aria-hidden="true">↗</span>
+                  <Link className="home-service-row" href={href} key={number}>
+                    <span>{number}</span><span><b>{title}</b><small>{copy}</small></span><i aria-hidden="true">↗</i>
                   </Link>
                 ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="section work-section">
-          <div className="wrap">
-            <div className="section-head">
-              <div><p className="eyebrow">Selected work / Concept studies</p><h2>Ideas made visible.</h2></div>
-              <p className="work-section-intro">One live internal implementation and clearly identified self-initiated studies. Client work appears only when verified scope and permission are available.</p>
+          <section className="section home-process-section">
+            <div className="wrap">
+              <div className="section-head">
+                <div><p className="eyebrow">Process / No black box</p><h2>A clear route from brief to handover.</h2></div>
+                <Link className="text-link" href="/process">See the process <span aria-hidden="true">↗</span></Link>
+              </div>
+              <ol className="home-process-list">
+                {processSteps.map(([number, title, description]) => (
+                  <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>
+                ))}
+              </ol>
             </div>
-            <div className="project-mosaic">
-              {projects.map((project, index) => (
-                <article className={`project-tile ${project.className}`} key={project.name}>
-                  <Link className="project-image-link" href="/work" aria-label={`View ${project.name} ${project.status === "LIVE" ? "live implementation" : "concept work"}`}>
-                    <img src={project.image} alt={project.alt} width="1200" height="800" loading="lazy" />
-                    <span className="project-index">0{index + 1} / {project.status}</span>
-                  </Link>
-                  <div className="project-meta"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><p>{project.summary}</p></div>
-                </article>
-              ))}
+          </section>
+
+          <section className="section home-pricing-section">
+            <div className="wrap">
+              <div className="section-head">
+                <div><p className="eyebrow">Website packages / Proposed starting prices</p><h2>Know the starting point.</h2></div>
+                <Link className="text-link" href="/web-design" style={{color:"white"}}>Compare packages <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="home-package-list">
+                {websitePackages.slice(0, 3).map((item, index) => (
+                  <article className="home-package-row" key={item.id}>
+                    <span>0{index + 1}</span><div><h3>{item.name}</h3><p>{item.description}</p></div><small>{item.timeline}</small><strong dir="ltr">AED {item.price.toLocaleString("en-US")}</strong>
+                  </article>
+                ))}
+              </div>
+              <p className="pricing-footnote">Proposed starting prices. Final scope, inclusions, VAT and terms are confirmed in writing; hosting and third-party fees may be additional.</p>
             </div>
-            <Link className="text-link project-more" href="/work">Explore the project studies <span>↗</span></Link>
-          </div>
-        </section>
+          </section>
 
-        <WorkflowDemo />
-
-        <section className="section process-section">
-          <div className="wrap">
-            <div className="section-head"><div><p className="eyebrow">A considered process</p><h2>Clear steps. No black box.</h2></div><p className="process-intro">You know what is happening, what is needed from you and what comes next.</p></div>
-            <div className="process-grid">
-              {[["01", "Understand", "We learn how the business works and where the friction is."], ["02", "Define", "We agree the deliverables, boundaries, timeline and responsibilities."], ["03", "Design & build", "We work in reviewable stages and keep decisions visible."], ["04", "Test & refine", "We check the agreed experience across devices and workflows."], ["05", "Hand over", "You receive the agreed work, access and support arrangements."]].map(([number, title, copy]) => (
-                <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>
-              ))}
+          <section className="section home-contact-section">
+            <div className="wrap home-contact-panel">
+              <div><p className="eyebrow">A useful first conversation</p><h2>Tell us what needs to work better.</h2></div>
+              <div className="home-contact-action">
+                <p>Share the business, the audience and the current friction. We’ll use that to define a practical next step.</p>
+                <Link className="button button-light" href="/contact">Start a project enquiry <span aria-hidden="true">↗</span></Link>
+              </div>
+              <span className="home-contact-mark" aria-hidden="true">V.</span>
             </div>
-          </div>
-        </section>
-
-        <section className="section pricing-section section-dark">
-          <div className="wrap">
-            <div className="section-head"><div><p className="eyebrow eyebrow-light">Website packages / Starting points</p><h2>Know where the work begins.</h2></div><Link className="text-link" href="/web-design">Compare all packages <span>↗</span></Link></div>
-            <div className="table-wrap">
-              <table>
-                <thead><tr><th>Starting point</th><th>Best suited to</th><th>Typical delivery</th><th>From</th></tr></thead>
-                <tbody>{websitePackages.slice(0, 3).map((item) => (
-                  <tr key={item.id}><td><b>{item.name}</b></td><td>{item.description}</td><td>{item.timeline}</td><td className="money">AED {item.price.toLocaleString("en-US")}</td></tr>
-                ))}</tbody>
-              </table>
-            </div>
-            <div className="pricing-footnote"><p>Proposed pricing; final scope and terms are confirmed in writing. Hosting, domain, paid services and out-of-scope work may be additional.</p><Link className="text-link" href="/quote">Build a project estimate <span>↗</span></Link></div>
-          </div>
-        </section>
-
-        <section className="section final-cta-section">
-          <div className="wrap final-cta">
-            <div><p className="eyebrow">A useful first conversation</p><h2>Bring us the problem.<br /><em>We’ll help shape the next step.</em></h2></div>
-            <div className="final-cta-action"><p>Tell us what is slowing your business down. We’ll discuss the need, then agree whether a proposal makes sense.</p><Link className="button" href="/contact">Start a conversation <span>↗</span></Link></div>
-            <span className="cta-mark" aria-hidden="true">V.</span>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </LocalizedContent>
   );
 }

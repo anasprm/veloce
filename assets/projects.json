@@ -1,5 +1,18 @@
 [
   {
+    "title": "Veloce",
+    "category": "Internal / Live implementation",
+    "status": "Live",
+    "summary": "A multi-page digital studio website for Veloce.",
+    "exploration": "The implementation brings service information, proposed website packages, a bilingual interface and an interactive project estimate into one responsive website.",
+    "assets": ["/assets/veloce-redesign-home.jpg"],
+    "scope": ["Art direction", "Next.js implementation", "Responsive product UI"],
+    "technologies": ["Next.js", "React", "CSS"],
+    "externalUrl": null,
+    "caseStudy": null,
+    "gallery": ["/assets/veloce-work-section.png"]
+  },
+  {
     "title": "Fieldwork",
     "category": "Independent food",
     "status": "Concept work",
